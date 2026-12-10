@@ -1,42 +1,45 @@
-def bfs_shortest_path(graph: dict, start: str, goal: str) -> list | None:
-    if start == goal:
-        return [start]
+def bfs(g, start, end):
+    visited = [False] * len(g)
+    parent = [None] * len(g)
 
-    visited = {start}
     queue = [start]
     head = 0
-    parent = {start: None}
+    visited[start] = True
 
     while head < len(queue):
-        node = queue[head]
+        at = queue[head]
         head += 1
 
-        for neighbor in graph.get(node, []):
-            if neighbor not in visited:
-                visited.add(neighbor)
-                parent[neighbor] = node
+        if at == end:
+            break
 
-                if neighbor == goal:
-                    path = []
-                    curr = goal
-                    while curr is not None:
-                        path.append(curr)
-                        curr = parent[curr]
-                    return path[::-1]
+        for nxt in g[at]:
+            if not visited[nxt]:
+                visited[nxt] = True
+                parent[nxt] = at
+                queue.append(nxt)
 
-                queue.append(neighbor)
+    if not visited[end]:
+        return []
 
-    return None
+    path = []
+    curr = end
+    while curr is not None:
+        path.append(curr)
+        curr = parent[curr]
+
+    path.reverse()
+    return path
 
 
 if __name__ == "__main__":
-    graph = {
-        "A": ["B", "C"],
-        "B": ["A", "D", "E"],
-        "C": ["A", "F"],
-        "D": ["B"],
-        "E": ["B", "F"],
-        "F": ["C", "E"],
-    }
-
-    print(bfs_shortest_path(graph, "A", "F"))  # ['A', 'C', 'F']
+    g = [
+        [1, 2],
+        [0, 3, 4],
+        [0, 5],
+        [1],
+        [1, 5],
+        [2, 4],
+    ]
+    path = bfs(g, 0, 5)
+    print(path)
