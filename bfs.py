@@ -26,3 +26,8 @@ def bfs(graph, node):
             if n not in visited:
                 visited.append(n)
                 queue.append(n)
+
+
+if __name__ == "__main__":
+    bfs(graph, 'A')
+    print()
