@@ -1,10 +1,9 @@
-def dfs(g, at, visited, order):
-    if visited[at]:
-        return
-    visited[at] = True
-    order.append(at)
-    for nxt, _ in g[at]:
-        dfs(g, nxt, visited, order)
+def DFS(graph, vertex, visited):
+    visited.add(vertex)
+    print(vertex, end=" ")
+    for neighbor in graph[vertex]:
+        if neighbor not in visited:
+            DFS(graph, neighbor, visited)
 
 
 if __name__ == "__main__":
@@ -16,8 +15,10 @@ if __name__ == "__main__":
         [(1, 1), (5, 1)],
         [(2, 1), (4, 1)],
     ]
-    visited = [False] * len(g)
-    order = []
-    dfs(g, 0, visited, order)
+    # Convert weighted adjacency list `g` to plain neighbor lists for `DFS`
+    adj = [[neighbor for neighbor, _weight in edges] for edges in g]
+    visited = set()
+
+    DFS(adj, 0, visited)
+    print()
     print(visited)
-    print(order)
