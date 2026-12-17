@@ -1,35 +1,15 @@
-def bfs(g, start, end):
-    visited = [False] * len(g)
-    parent = [None] * len(g)
+def dfs_iterative(graph, start):
+    visited = set()
+    stack = [start]
 
-    queue = [start]
-    head = 0
-    visited[start] = True
-
-    while head < len(queue):
-        at = queue[head]
-        head += 1
-
-        if at == end:
-            break
-
-        for nxt in g[at]:
-            if not visited[nxt]:
-                visited[nxt] = True
-                parent[nxt] = at
-                queue.append(nxt)
-
-    if not visited[end]:
-        return []
-
-    path = []
-    curr = end
-    while curr is not None:
-        path.append(curr)
-        curr = parent[curr]
-
-    path.reverse()
-    return path
+    while stack:
+        vertex = stack.pop()
+        if vertex not in visited:
+            visited.add(vertex)
+            print(vertex, end=" ")
+            for neighbor in reversed(graph[vertex]):
+                if neighbor not in visited:
+                    stack.append(neighbor)
 
 
 if __name__ == "__main__":
@@ -41,5 +21,5 @@ if __name__ == "__main__":
         [1, 5],
         [2, 4],
     ]
-    path = bfs(g, 0, 5)
-    print(path)
+    dfs_iterative(g, 0)
+    print()
