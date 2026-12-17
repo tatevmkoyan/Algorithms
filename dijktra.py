@@ -1,61 +1,40 @@
 import heapq
-import math
 
-def dijkstra(g, n, s):
-    vis = [False] * n
+
+def dijkstra(graph, start):
+    # graph[u] = list of (v, weight) pairs
+    n = len(graph)
+    dist = [float("inf")] * n
     prev = [None] * n
-    dist = [math.inf] * n
-    dist[s] = 0
+    dist[start] = 0
 
-    pq = [(0, s)] 
+    # Min-heap storing (current_dist, vertex)
+    heap = [(0, start)]
 
-    while pq:
-        min_value, index = heapq.heappop(pq)
-        vis[index] = True
-        if dist[index] < min_value:
+    while heap:
+        current_dist, u = heapq.heappop(heap)
+
+        # Skip outdated entries pushed before a shorter path was found
+        if current_dist > dist[u]:
             continue
 
-        for to, cost in g[index]:
-            if vis[to]:
-                continue
-            new_dist = dist[index] + cost
-            if new_dist < dist[to]:
-                prev[to] = index
-                dist[to] = new_dist
-                heapq.heappush(pq, (new_dist, to))
+        for v, weight in graph[u]:
+            new_dist = dist[u] + weight
+            if new_dist < dist[v]:
+                dist[v] = new_dist
+                prev[v] = u
+                heapq.heappush(heap, (new_dist, v))
 
     return dist, prev
 
 
-def find_shortest_path(g, n, s, e):
-    dist, prev = dijkstra(g, n, s)
-    path = []
-    if dist[e] == math.inf:
-        return path
-
-    at = e
-    while at is not None:
-        path.append(at)
-        at = prev[at]
-
-    path.reverse()
-    return path
-
-
 if __name__ == "__main__":
-    n = 6
     g = [
-        [(1, 4), (2, 2)],
-        [(2, 5), (3, 10)],
-        [(4, 3)],
-        [(5, 11)],
-        [(3, 4)],
+        [(1, 4), (2, 1)],
+        [(3, 1)],
+        [(1, 2), (3, 5)],
         [],
     ]
-    start, end = 0, 5
-    distances, previous = dijkstra(g, n, start)
-    shortest_path = find_shortest_path(g, n, start, end)
-
-    print("Distances from", start, ":", distances)
-    print("Previous array:", previous)
-    print(f"Shortest path from {start} to {end}:", shortest_path)
+    distances, predecessors = dijkstra(g, 0)
+    print("Distances from 0:", distances)
+    print("Previous nodes:", predecessors)
