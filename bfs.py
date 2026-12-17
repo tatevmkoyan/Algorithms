@@ -1,25 +1,28 @@
-def dfs_iterative(graph, start):
-    visited = set()
-    stack = [start]
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E', 'F'],
+    'C': ['G'],
+    'D': [],
+    'E': [],
+    'F': ['H'],
+    'G': ['I'],
+    'H': [],
+    'I': [],
+}
 
-    while stack:
-        vertex = stack.pop()
-        if vertex not in visited:
-            visited.add(vertex)
-            print(vertex, end=" ")
-            for neighbor in reversed(graph[vertex]):
-                if neighbor not in visited:
-                    stack.append(neighbor)
 
+def bfs(graph, node):
+    visited = []
+    queue = []
 
-if __name__ == "__main__":
-    g = [
-        [1, 2],
-        [0, 3, 4],
-        [0, 5],
-        [1],
-        [1, 5],
-        [2, 4],
-    ]
-    dfs_iterative(g, 0)
-    print()
+    visited.append(node)
+    queue.append(node)
+
+    while queue:
+        s = queue.pop(0)
+        print(s, end=" ")
+
+        for n in graph[s]:
+            if n not in visited:
+                visited.append(n)
+                queue.append(n)
